@@ -1,0 +1,422 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,graphicx,microtype,placeins}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pp}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ellone}{\ell^1}
+\newcommand{\dd}{\,\mathrm{d}}
+
+\title[Root triangle normalization in negative-offset preferential attachment]{A normalization correction and joint root limits for triangles in negative-offset preferential attachment}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yspennstate@gmail.com}
+\subjclass[2020]{05C80, 60F05, 60C05}
+\keywords{preferential attachment, triangle counts, Gamma normalization, Beta environment, joint root limits}
+
+\begin{document}
+
+\begin{abstract}
+For the sequential affine preferential attachment multigraph started from two vertices joined by $m \ge 2$ parallel edges with negative offset $\delta \in (-m, 0)$, the root-triangle normalization printed in the literature omits an explicit deterministic Gamma factor $C = \Gamma(2\beta)\Gamma(2\beta + 1/c) / (\Gamma(\beta)\Gamma(\beta + 1/c))$, where $a = m + \delta$, $c = 2 m + \delta$, and $\beta = a / c$. We establish a counterexample to the unadjusted normalization at $m = 2$, $\delta = -1$ (where $C = 1 / \Gamma(1/3) < 4/9 < 1$) using exact first moments and a bounded continuous test function, without requiring uniform integrability. Restoring the factor $C$, we prove convergence of the entire sequence of root-resolved triangle counts in $L^1(\ell^1)$ on an independent Beta-environment coupling, yielding joint convergence in probability of the root count, all root ratios, and the total triangle count. We also show that ratio convergence cannot in general be strengthened to $L^1$ and that the limiting root variable and ratio sequence are dependent.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and main results}\label{sec:intro}
+
+Start with the multigraph $G_2$ consisting of vertices $1$ and $2$ joined by $m \ge 2$ parallel edges, and fix a negative affine offset $\delta \in (-m, 0)$. At each step $k \ge 3$, a new vertex $k$ arrives and sends $m$ edges sequentially to older vertices in $\{1, \dots, k - 1\}$, updating each target vertex's degree immediately after each of the $m$ slots, with attachment weight equal to the current degree plus $\delta$. A \emph{triangle} is formed by three distinct vertices $i < j < k$, with distinct choices of parallel edges counted separately. Write $T_{n, i}$ for the number of triangles in $G_n$ whose oldest vertex is $i$ (setting $T_{n, i} = 0$ for $i > n - 2$), and put $T_n = \sum_{i = 1}^\infty T_{n, i}$ for the total triangle count.
+
+Set $a = m + \delta > 0$, $c = 2 m + \delta = m + a > 0$, $\beta = a / c \in (0, 1/2)$, $p = 1 - 2\beta = -\delta / c \in (0, 1)$, and $M = m^2(m - 1)$. Dey and Terlov~\cite[Theorem~1.3(3), Remark~1.4]{DT} analyze total triangle counts in this negative-offset regime using the printed scale $\tau_n = M (\beta / p) n^p \log n$, compute root expectations in~\cite[Equation~(13)]{DT}, and leave joint convergence of the root-resolved triangle counts and ratios open in~\cite[Section~8.1, Open Question~8.1]{DT}. Earlier, Garavaglia and Stegehuis~\cite[Lemma~5, Corollary~2]{GS} developed subgraph moment and overlap-counting methods for preferential attachment graphs. While the total limiting random series appears in~\cite{DT}, we prove here that for the specified initial graph $G_2$, the printed normalization $\tau_n$ omits a deterministic Gamma factor $C \neq 1$, and that restoring $C$ yields full $L^1(\ellone)$ convergence of the root-resolved vector together with the conjectured joint ratio limits.
+
+Define
+\begin{equation}\label{eq:scales}
+C = \frac{\Gamma(2\beta)\Gamma(2\beta + 1/c)}{\Gamma(\beta)\Gamma(\beta + 1/c)}, \qquad
+\tau_n = M \frac{\beta}{p} n^p \log n, \qquad
+\widehat{\tau}_n = C \tau_n.
+\end{equation}
+Let $\psi_1 = 1$, and let $\psi_t$ ($t \ge 2$) be independent random variables with $\psi_t \sim \operatorname{Beta}(a, B_t)$, where $B_t = c(t - 1) - m$. Set $Q_t = (1 - \psi_t)^2$, $q_t = \E Q_t$, $P_N = \prod_{t = 2}^N Q_t$, $d_N = \prod_{t = 2}^N q_t$ (with $P_1 = d_1 = 1$), and $R_N = P_N / d_N$. We show in Lemma~\ref{lem:product} that $R_N$ converges almost surely and in $L^2$ to a strictly positive random variable $R$ with $\E R = 1$. Define the limiting root ratios $A_1 = 1$ and $A_i = \psi_i^2 / P_i$ ($i \ge 2$), the expected limiting root masses $b_1 = 1$ and $b_i = \E\psi_i^2 / d_i$ ($i \ge 2$), and the total ratio $S = \sum_{i = 1}^\infty A_i$. Table~\ref{tab:notation} summarizes all notation used in the paper; throughout, $m$ and $\delta$ are fixed (no parameter-uniformity is asserted as $\delta \to -m$ or $\delta \to 0$).
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of notation (empty sums are $0$ and empty products are $1$).}
+\label{tab:notation}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}p{.26\textwidth}p{.68\textwidth}@{}}
+\toprule
+Symbol & Meaning \\
+\midrule
+$m, \delta; a, c; \beta, p$ & Out-degree $m \ge 2$, offset $\delta \in (-m, 0)$, $a = m + \delta$, $c = 2m + \delta$, $\beta = a/c$, $p = 1 - 2\beta$ \\
+$M, T_{n, i}, T_n$ & Slot factor $m^2(m - 1)$, triangles with oldest vertex $i$, total $\sum_i T_{n, i}$ \\
+$\psi_t, B_t, \theta_{ij}$ & Independent $\operatorname{Beta}(a, c(t-1)-m)$ variables ($\psi_1 = 1$) and weights $\psi_i \prod_{t=i+1}^{j-1}(1-\psi_t)$ \\
+$Q_t, q_t, P_N, d_N$ & Factors $(1-\psi_t)^2$, $q_t = \E Q_t$, products $P_N = \prod_{t=2}^N Q_t$ and $d_N = \prod_{t=2}^N q_t$ \\
+$R_N, R, R^{(i)}$ & Normalized product $P_N/d_N$, limit $R$, tail product $\prod_{t=i+1}^\infty Q_t/q_t$ \\
+$A_i, b_i, L_i, S$ & Ratios $A_i = \psi_i^2/P_i$ ($A_1=1$), means $b_i = \E(R A_i)$, masses $L_i = R A_i$, $S = \sum_i A_i$ \\
+$C, \tau_n, \widehat{\tau}_n$ & Gamma factor, printed scale, and corrected scale $C\tau_n$ in~\eqref{eq:scales} \\
+$\mu_{n, i}, h_j, Z_j$ & Conditional mean $\E(T_{n, i} \mid \psi)$, $a/(B_j + 1)$, and odds $\psi_j/(1 - \psi_j)$ \\
+$\mathcal{A}_n, \mathcal{D}_n$ & Conditional probability sums over ordered triangles and diamonds $K_4 - e$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}[Corrected joint convergence]\label{thm:main}
+There exists a coupling of the entire growing multigraph $(G_n)_{n \ge 2}$ with the independent Beta environment $(\psi_t)_{t \ge 2}$ such that
+\begin{equation}\label{eq:l1main}
+\E \sum_{i = 1}^\infty \left|\frac{T_{n, i}}{\widehat{\tau}_n} - R A_i\right| \longrightarrow 0 \qquad (n \to \infty).
+\end{equation}
+Here $R > 0$ almost surely, $\E R = 1$, $\sum_{i = 1}^\infty b_i < \infty$, $\E(R A_i) = b_i$, and $S = \sum_{i = 1}^\infty A_i < \infty$ almost surely. Adopting the convention $T_{n, i} / T_{n, 1} = 0$ on $\{T_{n, 1} = 0\}$, we have
+\[
+\left(\frac{T_{n, 1}}{\tau_n},\; \left(\frac{T_{n, i}}{T_{n, 1}}\right)_{i \ge 1},\; \frac{T_n}{\tau_n}\right)
+\longrightarrow \bigl(C R,\; (A_i)_{i \ge 1},\; C R S\bigr)
+\]
+in probability in $\mathbb{R} \times \ellone \times \mathbb{R}$, and $T_n / \widehat{\tau}_n \to R S$ in $L^1$.
+\end{theorem}
+
+The limiting total mass has the algebraic representation
+\begin{equation}\label{eq:totalseries}
+R S = \sum_{i = 1}^\infty b_i \frac{\psi_i^2}{\E \psi_i^2} \prod_{t = i + 1}^\infty \frac{Q_t}{q_t},
+\end{equation}
+where $\psi_1 = 1$, identifying the total-count random series with deterministic multiplier $C$ under $\tau_n$.
+
+\begin{theorem}[Counterexample to the printed normalization]\label{thm:false}
+At $m = 2$ and $\delta = -1$,
+\[
+\lim_{n \to \infty} \E\frac{T_{n, 1}}{\tau_n} = \frac{1}{\Gamma(1/3)} = 0.373282173907\ldots < 1 = \E R.
+\]
+Consequently, $T_{n, 1} / \tau_n$ does not converge in distribution to $R$. This refutation does not assume uniform integrability of $(T_{n, 1} / \tau_n)_{n \ge 3}$.
+\end{theorem}
+
+The mechanism behind both theorems is transparent in the Beta-environment representation. In the product $d_N = \prod_{t = 2}^N \E(1 - \psi_t)^2$, the individual factors behave like $1 - 2\beta / t$ for large $t$, giving the power decay $N^{-2\beta}$, but the small-$t$ factors do not cancel out: by Stirling's ratio formula they accumulate into the nontrivial deterministic prefactor $C \neq 1$. Once $C$ is restored in $\widehat{\tau}_n = C\tau_n$, the conditional root means $\mu_{n, i} / \widehat{\tau}_n$ converge to $R A_i$, while overlapping triangles form either single triangles or diamonds whose conditional variance has order $n^{2p}\log n = o(\widehat{\tau}_n^2)$, causing the graph noise to vanish in $L^2$.
+
+Figure~\ref{fig:gamma} plots the exact analytic factor $C(m, \delta)$ across the negative-offset domain for $m \in \{2, 3, 4\}$, illustrating that $C$ remains bounded strictly away from $1$ across the entire benchmark slice.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig1_gamma_scale_factor_surface.pdf}
+\caption{Exact analytic Gamma factor $C$ in~\eqref{eq:scales} for $m = 2, 3, 4$ versus $\delta / m \in (-1, 0)$ (1,000 direct Gamma evaluations per curve, without fitting). The dotted horizontal line marks the omitted unit factor; the benchmark $C(2, -1) = 1 / \Gamma(1/3) = 0.373282173907\ldots$ is highlighted.}
+\label{fig:gamma}
+\end{figure}
+
+\section{Exact Beta-environment coupling and first moments}\label{sec:coupling}
+
+For $1 \le i < j$, define
+\begin{equation}\label{eq:theta}
+\theta_{ij} = \psi_i \prod_{t = i + 1}^{j - 1} (1 - \psi_t).
+\end{equation}
+By telescoping, $\sum_{i = 1}^{j - 1} \theta_{ij} = 1$ for every $j \ge 2$ (and $\theta_{12} = 1$). Conditional on $\psi = (\psi_t)_{t \ge 2}$, sample all edge endpoints independently so that each of the $m$ outgoing slots of vertex $j \ge 2$ selects target $i \in \{1, \dots, j - 1\}$ with probability $\theta_{ij}$; at $j = 2$, all $m$ slots attach deterministically to vertex $1$.
+
+To verify that the marginal law of this graph process coincides exactly with the sequential preferential attachment model (including intra-step degree updates across the $m$ slots of each vertex), observe that every realized edge $k \to v$ multiplies the likelihood by $\psi_v$ when $v \ge 2$ and by $1 - \psi_t$ for each $v < t < k$. By Beta--Bernoulli conjugacy, the posterior distribution of $(\psi_t)_{t \ge 2}$ remains a product of independent Beta laws at every intermediate slot. Writing $w_v$ for the current weight (degree plus $\delta$) of an existing vertex $v$ and $W_t = \sum_{v = 1}^t w_v$, the posterior law of $\psi_t$ ($t \ge 2$) is $\operatorname{Beta}(w_t, W_{t - 1})$: at the arrival of vertex $t$ its weight is $a$ while the total weight of older vertices $\{1, \dots, t - 1\}$ after vertex $t$'s own $m$ attachments is $c(t - 1) - 2m + m = c(t - 1) - m = B_t$ (equal to $a$ when $t = 2$), and each subsequent edge increments the first parameter when its target is $t$ and the second when its target is below $t$. By independence and telescoping, the posterior probability that the next slot of vertex $k$ attaches to $v < k$ is
+\[
+\E(\theta_{vk} \mid \text{previous edges}) = \frac{w_v}{W_v} \prod_{t = v + 1}^{k - 1} \frac{W_{t - 1}}{W_t} = \frac{w_v}{W_{k - 1}}
+\]
+(with the leading ratio replaced by $1$ when $v = 1$), which matches the sequential attachment rule identically.
+
+For any ordered triple $i < j < k$, there are $M = m^2(m - 1)$ compatible slot triples (one of $m$ slots at $j$ targeting $i$, and two distinct ordered slots among $m$ at $k$ targeting $i$ and $j$). By conditional independence given $\psi$, the conditional root mean $\mu_{n, i} = \E(T_{n, i} \mid \psi)$ equals
+\begin{equation}\label{eq:conditional}
+\frac{\mu_{n, i}}{M} = \sum_{i < j < k \le n} \theta_{ij} \theta_{ik} \theta_{jk}
+= A_i \sum_{k = i + 2}^n P_{k - 1} \sum_{j = i + 1}^{k - 1} \frac{\psi_j}{1 - \psi_j},
+\end{equation}
+which remains valid for $i = 1, j = 2$ since $\theta_{12} = 1$.
+
+For any integer $r \ge 1$ and $t \ge 2$, using the rising factorial $(x)^{\overline{r}} = x(x + 1) \cdots (x + r - 1)$, Beta integration gives
+\begin{equation}\label{eq:beta}
+\E \psi_t^r = \frac{(a)^{\overline{r}}}{(c t - 2 m)^{\overline{r}}}, \qquad
+\E(1 - \psi_t)^r = \frac{(c(t - 1) - m)^{\overline{r}}}{(c t - 2 m)^{\overline{r}}}.
+\end{equation}
+Reindexing by $t - 2$ and dividing numerator and denominator by $c$ gives the exact Gamma-product identity (valid also for $N = 1$)
+\begin{equation}\label{eq:gamma-product}
+\prod_{t = 2}^N \E(1 - \psi_t)^r = \prod_{h = 0}^{r - 1} \frac{\Gamma(2\beta + h / c)}{\Gamma(\beta + h / c)} \frac{\Gamma(N - 1 + \beta + h / c)}{\Gamma(N - 1 + 2\beta + h / c)}.
+\end{equation}
+At $r = 2$, Stirling's ratio asymptotic yields
+\begin{equation}\label{eq:dasy}
+d_N = C N^{-2\beta}\bigl(1 + O(N^{-1})\bigr),
+\end{equation}
+showing explicitly why the prefactor $C$ enters the leading scale.
+
+Now set
+\[
+h_j = \frac{\E[\psi_j (1 - \psi_j)]}{\E(1 - \psi_j)^2} = \frac{a}{c(j - 1) - m + 1} = \frac{\beta}{j} + O(j^{-2}).
+\]
+Taking expectations in the middle sum of~\eqref{eq:conditional} and evaluating the $j$-th factor before factoring independent terms gives the exact finite-$n$ expectation formula
+\begin{equation}\label{eq:exactmean}
+\E T_{n, i} = M b_i \sum_{k = i + 2}^n d_{k - 1} \sum_{j = i + 1}^{k - 1} h_j.
+\end{equation}
+Notice that $h_j$ replaces $\E[\psi_j / (1 - \psi_j)]$ because $\psi_j / (1 - \psi_j)$ is correlated with the factor $(1 - \psi_j)^2$ inside $P_{k - 1}$. For each fixed $i$, the inner sum equals $\beta \log k + O_i(1)$, and since $p = 1 - 2\beta > 0$, integral comparison with the antiderivative $x^p (\log x / p - 1 / p^2)$ gives
+\begin{equation}\label{eq:powersum}
+\sum_{k = 1}^n k^{-2\beta} \log k \sim \frac{n^p \log n}{p}.
+\end{equation}
+Combining~\eqref{eq:dasy}--\eqref{eq:powersum} yields
+\begin{equation}\label{eq:meanasymptotic}
+\frac{\E T_{n, i}}{\widehat{\tau}_n} \longrightarrow b_i, \qquad \E T_{n, i} \le b_i \E T_{n, 1},
+\end{equation}
+where the inequality follows by extending both nonnegative sums in~\eqref{eq:exactmean} to the $i = 1$ range. By~\eqref{eq:beta} and~\eqref{eq:dasy}, the expected root masses satisfy
+\begin{equation}\label{eq:btail}
+b_i \sim \frac{a(a + 1)}{c^2 C} i^{-2 + 2\beta}, \qquad \sum_{i > K} b_i \sim \frac{a(a + 1)}{c^2 C p} K^{-p},
+\end{equation}
+and in particular $\sum_{i = 1}^\infty b_i < \infty$.
+
+\section{Positive product limits and conditional root convergence}\label{sec:product}
+
+\begin{lemma}[Positive $L^2$ martingale product limit]\label{lem:product}
+As $N \to \infty$, $R_N$ converges almost surely and in $L^2$ to a strictly positive random variable $R$ with $\E R = 1$. Likewise, every tail product $R^{(i)} = \prod_{t = i + 1}^\infty Q_t / q_t$ converges almost surely and in $L^2$ to a strictly positive variable with $\E R^{(i)} = 1$.
+\end{lemma}
+
+\begin{proof}
+Set $Y_t = Q_t / q_t$; these factors are independent, positive, and have mean $1$. Because $x \mapsto (1 - x)^2$ is $2$-Lipschitz on $[0, 1]$, we have $\Var Q_t \le 4 \Var \psi_t = O(t^{-2})$ by~\eqref{eq:beta}. Since $q_t \to 1$, the variance series $\sum_{t = 2}^\infty \Var Y_t$ converges, so the positive martingale $R_N$ satisfies
+\[
+\E R_N^2 = \prod_{t = 2}^N (1 + \Var Y_t) \le \exp\!\left(\sum_{t = 2}^\infty \Var Y_t\right) < \infty.
+\]
+Hence $R_N \to R$ almost surely and in $L^2$, with $\E R = 1$. By Kolmogorov's two-series theorem, $\sum_t (Y_t - 1)$ converges almost surely; since $\E \sum_t (Y_t - 1)^2 < \infty$, we also have $\sum_t (Y_t - 1)^2 < \infty$ almost surely. Thus $Y_t \to 1$ and $\log Y_t = (Y_t - 1) + O((Y_t - 1)^2)$ eventually, so $\sum_{t = 2}^\infty \log Y_t$ converges to a finite real limit and $R > 0$ almost surely. Starting the product at $t = i + 1$ proves the tail claim.
+\end{proof}
+
+Write $Z_j = \psi_j / (1 - \psi_j)$. Only finitely many small indices $j$ can have $B_j \le 2$; for all sufficiently large $j$,
+\[
+\E Z_j = \frac{a}{B_j - 1} = \frac{\beta}{j} + O(j^{-2}), \qquad \E Z_j^2 = \frac{a(a + 1)}{(B_j - 1)(B_j - 2)} = O(j^{-2}).
+\]
+The centered independent tail series $\sum_j (Z_j - \E Z_j)$ therefore converges almost surely, while the finitely many omitted variables are finite almost surely. For every fixed $i \ge 1$, this gives
+\begin{equation}\label{eq:harmonic-random}
+\sum_{j = i + 1}^{k - 1} Z_j = \beta \log k + O_i(1) \qquad \text{almost surely},
+\end{equation}
+with a random $O_i(1)$ remainder. Substituting $P_{k - 1} \sim C R k^{-2\beta}$ (from Lemma~\ref{lem:product} and~\eqref{eq:dasy}) and~\eqref{eq:harmonic-random} into~\eqref{eq:conditional}, and applying~\eqref{eq:powersum} to the nonnegative summands, we obtain
+\begin{equation}\label{eq:meanlimit}
+\frac{\mu_{n, i}}{\widehat{\tau}_n} \longrightarrow L_i := R A_i \qquad \text{almost surely for all } i \ge 1.
+\end{equation}
+Because $A_i = \psi_i^2 / P_i$ and $R = (P_i / d_i) R^{(i)}$, the limit admits the integrable factorization
+\begin{equation}\label{eq:Lmean}
+L_i = \frac{\psi_i^2}{d_i} R^{(i)}, \qquad \E L_i = b_i,
+\end{equation}
+using independence of $R^{(i)}$ from $\psi_i$ and $\E R^{(i)} = 1$. Since $\mu_{n, i} / \widehat{\tau}_n \ge 0$ converges almost surely to $L_i$ and its expectations $\E T_{n, i} / \widehat{\tau}_n$ converge to $b_i = \E L_i$ by~\eqref{eq:meanasymptotic}, Scheff\'e's lemma yields $\mu_{n, i} / \widehat{\tau}_n \to L_i$ in $L^1$ for every $i \ge 1$.
+
+\section{Conditional variance bound and proof of Theorem~\ref{thm:main}}\label{sec:variance}
+
+Throughout this section, implicit constants in $O(\cdot)$ may depend on the fixed parameters $m, \delta$.
+
+\begin{lemma}[Ordered multigraph moment bound]\label{lem:moment}
+For every fixed integer $r \ge 1$, uniformly over $1 \le i < j$,
+\[
+\E \theta_{ij}^r \le K_r i^{-r(1 - \beta)} j^{-r\beta}.
+\]
+Consequently, for any ordered finite multigraph $H$ with at most five edges,
+\[
+\E \prod_{(u, v) \in E(H),\, u < v} \theta_{i_u i_v} \le K_H \prod_v i_v^{-\alpha_v}, \qquad \alpha_v = (1 - \beta) d_v^{\mathrm{in}} + \beta d_v^{\mathrm{out}},
+\]
+where $d_v^{\mathrm{in}}$ counts edges from younger vertices to $v$ and $d_v^{\mathrm{out}}$ counts edges from $v$ to older vertices (with multiplicity).
+\end{lemma}
+
+\begin{proof}
+For $i \ge 2$,~\eqref{eq:beta} gives $\E \psi_i^r = O(i^{-r})$, and $\log \E(1 - \psi_t)^r = -r\beta / t + O_r(t^{-2})$. Summing over $i < t < j$ gives $\prod_{t = i + 1}^{j - 1} \E(1 - \psi_t)^r \le K_r (i / j)^{r\beta}$, and independence yields the single-edge bound (including $i = 1$, where $\psi_1 = 1$). For $H$ with $e = |E(H)|$ edges, H\"older's inequality with all exponents equal to $e$ bounds the monomial expectation by $\prod_{(u, v) \in E(H)} (\E \theta_{i_u i_v}^e)^{1/e}$, and collecting exponents at each vertex completes the proof.
+\end{proof}
+
+Write the conditional triangle and ordered-diamond ($K_4 - e$) probability sums as
+\[
+\mathcal{A}_n = \sum_{1 \le i < j < k \le n} \theta_{ij}\theta_{ik}\theta_{jk}, \qquad
+\mathcal{D}_n = \sum_{1 \le i_1 < i_2 < i_3 < i_4 \le n} \sum_{H = K_4 - e} \prod_{(u, v) \in E(H),\, u < v} \theta_{i_u i_v},
+\]
+where the inner sum runs over the six choices of the omitted edge $e$.
+
+\begin{lemma}[Conditional overlap variance bound]\label{lem:noise}
+For every deterministic subset $B \subseteq \mathbb{N}$, set $T_{n, B} = \sum_{i \in B} T_{n, i}$. Then
+\begin{align}
+\Var(T_{n, B} \mid \psi) &\le M^2(\mathcal{A}_n + 2 \mathcal{D}_n), \label{eq:explicitvar} \\
+\E\bigl(T_{n, B} - \E(T_{n, B} \mid \psi)\bigr)^2 &= O\bigl(n^{2p} \log n\bigr), \label{eq:noisebound}
+\end{align}
+with an implicit constant independent of $B$.
+\end{lemma}
+
+\begin{proof}
+Decompose $T_{n, B}$ as a sum of indicator variables indexed by vertex triples (with oldest vertex in $B$) and compatible edge-slot triples. Indicators using disjoint sets of source slots are conditionally independent given $\psi$. If two indicators share a slot but prescribe different endpoints there, their product is zero, so their conditional covariance is nonpositive. Every remaining pair shares at least one slot compatibly and has conditional covariance bounded by the conditional probability of the union of the two slot events.
+
+A compatible pair spans either three or four vertices. On three vertices, the union probability is bounded by the triangle monomial $\theta_{ij}\theta_{ik}\theta_{jk}$ (since $\theta \in [0, 1]$), and there are at most $M^2$ ordered slot-triple pairs. On four vertices, the union is a diamond $K_4 - e$ (the two triangles share the common edge carrying the shared slot), with two orderings of the two triangles and at most $M^2$ slot choices per ordering. Dropping the restriction to $B$ proves~\eqref{eq:explicitvar}; vertex $2$'s deterministic slots remain independent of all other slots and satisfy the same bound.
+
+By Lemma~\ref{lem:moment}, a triangle has exponent tuple $(2 - 2\beta, 1, 2\beta)$ with $2 - 2\beta > 1$, so
+\[
+\E \mathcal{A}_n \le K \sum_{k \le n} k^{-2\beta} \sum_{j < k} j^{-1} \sum_{i < j} i^{-2 + 2\beta} = O(n^p \log n).
+\]
+For every one of the six ordered diamonds $K_4 - e$, the four vertex exponents satisfy
+\begin{equation}\label{eq:diamondlower}
+\alpha_1 \ge 2 - 2\beta, \qquad \alpha_2 \ge 1, \qquad \alpha_3 \ge 2\beta, \qquad \alpha_4 \ge 2\beta.
+\end{equation}
+Indeed, vertices $1$ and $4$ each have degree at least $2$, giving $\alpha_1 \ge 2(1 - \beta)$ and $\alpha_4 \ge 2\beta$. Vertex $2$ has either degree $2$ (with $0$ or $1$ older neighbor, giving $\alpha_2 = 2 - 2\beta$ or $1$) or degree $3$ (with $1$ older neighbor, giving $\alpha_2 = 2 - \beta$); since $\beta < 1/2$, all three values are at least $1$. Vertex $3$ has either degree $2$ (with $1$ or $2$ older neighbors, giving $\alpha_3 = 1$ or $2\beta$) or degree $3$ (with $2$ older neighbors, giving $\alpha_3 = 1 + \beta$), all at least $2\beta$. Summing~\eqref{eq:diamondlower} yields
+\[
+\E \mathcal{D}_n \le K \sum_{l \le n} l^{-2\beta} \sum_{k < l} k^{-2\beta} \sum_{j < k} j^{-1} \sum_{i < j} i^{-2 + 2\beta} = O(n^{2p} \log n),
+\]
+because $\sum_{k < l} k^{-2\beta} (1 + \log k) = O(l^p (1 + \log l))$ and $p - 2\beta = 2p - 1 > -1$. Taking expectations in~\eqref{eq:explicitvar} establishes~\eqref{eq:noisebound}.
+\end{proof}
+
+In particular, for every fixed $i \ge 1$,
+\begin{equation}\label{eq:normalizednoise}
+\left\|\frac{T_{n, i} - \mu_{n, i}}{\widehat{\tau}_n}\right\|_2 = O\bigl((\log n)^{-1/2}\bigr).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combining coordinatewise $L^1$ convergence $\mu_{n, i} / \widehat{\tau}_n \to L_i$ with~\eqref{eq:normalizednoise} shows that $T_{n, i} / \widehat{\tau}_n \to L_i$ in $L^1$ for every fixed $i \ge 1$. For any truncation level $K \ge 1$, applying~\eqref{eq:meanasymptotic} to the tail gives
+\[
+\E \sum_{i = 1}^\infty \left|\frac{T_{n, i}}{\widehat{\tau}_n} - L_i\right|
+\le \sum_{i = 1}^K \E\left|\frac{T_{n, i}}{\widehat{\tau}_n} - L_i\right|
++ \frac{\E T_{n, 1}}{\widehat{\tau}_n} \sum_{i > K} b_i + \sum_{i > K} b_i.
+\]
+Letting $n \to \infty$ first and then $K \to \infty$ using~\eqref{eq:btail} proves~\eqref{eq:l1main}. Since $\E \sum_i L_i = \sum_i b_i < \infty$ and $L_1 = R > 0$ almost surely, both $\sum_i L_i$ and $S = \sum_i A_i$ are finite almost surely.
+
+Summation is continuous on $\ellone$, so $T_n / \widehat{\tau}_n \to R S$ in $L^1$, and the map $x \mapsto x / x_1$ is continuous on $\{x \in \ellone : x_1 > 0\}$. Because $L_1 = R > 0$ almost surely, $\Pp(T_{n, 1} = 0) \to 0$, so the continuous mapping theorem gives the claimed joint convergence in probability in $\mathbb{R} \times \ellone \times \mathbb{R}$. Summing~\eqref{eq:Lmean} over $i \ge 1$ yields~\eqref{eq:totalseries}.
+\end{proof}
+
+\section{Explicit counterexample and failure of $L^1$ ratio convergence}\label{sec:counter}
+
+\begin{proof}[Proof of Theorem~\ref{thm:false}]
+Set $m = 2$ and $\delta = -1$, so $a = 1$, $c = 3$, $\beta = p = 1/3$, and $M = 4$. Here $\psi_t \sim \operatorname{Beta}(1, 3 t - 5)$, whence
+\begin{equation}\label{eq:specialproduct}
+q_t = \frac{3 t - 5}{3 t - 3}, \qquad
+d_N = \frac{\Gamma(N - 2/3)}{\Gamma(1/3)\Gamma(N)}, \qquad
+h_j = \frac{1}{3 j - 4}, \qquad
+C = \frac{1}{\Gamma(1/3)}.
+\end{equation}
+Thus~\eqref{eq:exactmean} reduces to the explicit finite-$n$ formula
+\begin{equation}\label{eq:explicitmean}
+\E T_{n, 1} = \frac{4}{\Gamma(1/3)} \sum_{k = 3}^n \frac{\Gamma(k - 5/3)}{\Gamma(k - 1)} \sum_{j = 2}^{k - 1} \frac{1}{3 j - 4},
+\end{equation}
+and~\eqref{eq:meanasymptotic} gives $\E(T_{n, 1} / \tau_n) \to C$. Since $e^{-t} > 1 - t$ on $(0, 1)$,
+\[
+\Gamma(1/3) > \int_0^1 t^{-2/3}(1 - t) \dd t = \frac{9}{4},
+\]
+giving $C < 4/9 < 1$ without decimal approximation. If $T_{n, 1} / \tau_n \xrightarrow{d} R$, applying weak convergence to the bounded continuous truncations $x \mapsto \min(x, K)$ and letting $K \to \infty$ by monotone convergence would force $\E R \le \liminf_n \E(T_{n, 1} / \tau_n) = C < 1$, contradicting $\E R = 1$ in Lemma~\ref{lem:product}.
+
+A single explicit bounded continuous test function also witnesses the gap. Direct Beta integration and Euler's reflection formula give
+\[
+\E R^2 = \prod_{r = 1}^\infty \frac{r^2}{r^2 - 4/9} = \Gamma(1/3)\Gamma(5/3) = \frac{4 \pi}{3 \sqrt{3}} < 4.
+\]
+Using $(x - 2)_+ \le x^2 / 8$ for all $x \ge 0$, the bounded continuous function $f(x) = \min(\max(x, 0), 2)$ satisfies
+\[
+\liminf_{n \to \infty} \bigl\{\E f(R) - \E f(T_{n, 1} / \tau_n)\bigr\}
+\ge 1 - \frac{\E R^2}{8} - C = 0.324417932053\ldots > \frac{1}{18}. \qedhere
+\]
+\end{proof}
+
+\begin{proposition}[Non-integrability of ratios and dependence]\label{prop:nonl1}
+At $m = 2$ and $\delta = -1$, the ratio $A_2$ has infinite mean ($\E A_2 = \infty$), whereas $\E(R A_2) = b_2 = 1$. Consequently, $T_{n, 2} / T_{n, 1}$ cannot converge to $A_2$ in $L^1$, and $R$ is not independent of $(A_i)_{i \ge 1}$.
+\end{proposition}
+
+\begin{proof}
+Here $U = \psi_2$ is uniform on $(0, 1)$, so $A_2 = (U / (1 - U))^2$ satisfies $\Pp(A_2 > x) = (1 + \sqrt{x})^{-1}$ for all $x \ge 0$, whose integral over $[0, \infty)$ diverges. Every finite-$n$ ratio $T_{n, 2} / T_{n, 1}$ is deterministically bounded (since any nonzero denominator is at least $1$) and thus belongs to $L^1$, so it cannot converge in $L^1$ to a non-integrable limit. Finally, independence of $R$ and $A_2$ would yield $\E(R A_2) = (\E R)(\E A_2) = \infty$, contradicting $\E(R A_2) = b_2 = 1$.
+\end{proof}
+
+\begin{remark}[Earlier printed prefactors]
+Theorem~2(3) of~\cite{GS} prints $m^2(m - 1) a(a + 1) / (\delta^2 c)$ as a leading total coefficient in the negative-offset regime. At $m = 2, \delta = -1$ this equals $8/3$, whereas nonnegativity and the first two root means proved here imply a total coefficient at least $(b_1 + b_2) M \beta / p \cdot C = 8 / \Gamma(1/3) > 8/3$ (using $\Gamma(1/3) < 69/28 + 1/e < 3$). We cite~\cite{GS} solely for methodological attribution of overlap moment bounds and do not use its printed prefactor in any proof.
+\end{remark}
+
+\section{Computational verification and open scope}\label{sec:computation}
+
+The standalone Python script \texttt{verify\_exact.py} archived in the public repository independently audits the algebraic and finite-$n$ identities using exact rational arithmetic, 70-digit Gamma evaluations, and conditional graph enumerations. Specifically, it verifies every sequential edge history against the Beta-environment integral across $2{,}160$ histories (three parameter pairs at $m = 2, n = 5$ and two at $m = 3, n = 4$), reproducing e.g.\ $\E(T_{5, 1}, T_{5, 2}, T_{5, 3}) = (251/135, 163/405, 7/270)$ and $\E T_{3, 1} = 2/3$ at $m = 2, \delta = -1$. It further checks the conditional prefix formula~\eqref{eq:conditional} and overlap variance bound~\eqref{eq:explicitvar} over all $20$ root subsets across three rational environments, confirms~\eqref{eq:diamondlower} across all six diamonds by affine endpoint checks on $\beta \in [0, 1/2]$, verifies~\eqref{eq:gamma-product} to $70$-digit precision for $r \in \{1, 2, 4, 5\}$ across a nine-point grid including near-boundary parameters, and evaluates~\eqref{eq:explicitmean} deterministically through $n = 10^6$ (Table~\ref{tab:means}).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact deterministic values of $\E T_{n, 1} / \tau_n$ and $\E T_{n, 1} / (C\tau_n)$ at $m = 2, \delta = -1$ ($C = 1 / \Gamma(1/3) = 0.3732821739\ldots$).}
+\label{tab:means}
+\begin{tabular}{rrr}
+\toprule
+$n$ & $\E T_{n, 1} / \tau_n$ & $\E T_{n, 1} / (C \tau_n)$ \\
+\midrule
+$10^2$ & $0.2668435715$ & $0.7148575263$ \\
+$10^3$ & $0.2921136997$ & $0.7825546465$ \\
+$10^4$ & $0.3085529901$ & $0.8265944952$ \\
+$10^5$ & $0.3200334939$ & $0.8573500593$ \\
+$10^6$ & $0.3283376901$ & $0.8795964905$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figures~\ref{fig:finite} and~\ref{fig:tail} visualize the finite-size approach to $C$ and the summable root-tail decay at $m = 2, \delta = -1$, where $b_2 = 1$, $b_{i + 1} / b_i = (3 i - 4)(3 i - 3) / ((3 i - 2)(3 i - 1))$ ($i \ge 2$), and the infinite tail evaluates via the convergent hypergeometric identity
+\begin{equation}\label{eq:tailhyper}
+\sum_{i > K} b_i = b_{K + 1}\,{}_3F_2\!\left(\begin{matrix}1,\; K - 1/3,\; K \\ K + 1/3,\; K + 2/3\end{matrix};\, 1\right).
+\end{equation}
+Optimal convergence rates for the full $\ellone$ vector, almost sure convergence of the graph counts, parameter-uniform bounds near $\delta \in \{-m, 0\}$, and analogues for instantaneous or other attachment rules remain open.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig2_finite_n_root_triangle_ratios.pdf}
+\caption{Finite-size behavior at $m = 2, \delta = -1$. (a) Exact mean ratio $\E T_{n, 1} / \tau_n$ and product moment $n^{2\beta} \E P_n$ converging toward $C = 1 / \Gamma(1/3)$ rather than $1$. (b) Six seeded multigraph trajectories $T_{n, 1} / (\tau_n R_N)$ and interquartile summary of $\mu_{n, 1} / (\tau_n R_N)$ across $128$ environments through $N = 10^5$, illustrating slow finite-size approach toward $C$.}
+\label{fig:finite}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\linewidth]{figures/fig3_ell1_tail_decay_and_joint_convergence.pdf}
+\caption{Expected root masses and tails at $m = 2, \delta = -1$. (a) Limiting masses $b_k = \E(R A_k)$ for $k \le 30$ alongside finite-size $\E T_{n, k} / (C\tau_n)$. (b) Infinite tail $\sum_{i > K} b_i$ evaluated via~\eqref{eq:tailhyper}, finite-size expected tails $\E \sum_{i > K} T_{n, i} / (C\tau_n)$, and leading asymptotic $2 K^{-1/3} / (3 C)$.}
+\label{fig:tail}
+\end{figure}
+
+\FloatBarrier
+
+\section*{Acknowledgements and funding}
+
+This paper builds directly on the preferential attachment triangle-limit framework and Open Question~8.1 of P.~S.~Dey and G.~Terlov~\cite{DT} and on the subgraph overlap moment methodology of A.~Garavaglia and C.~Stegehuis~\cite{GS}. While the total limiting random series and overlap method are prior work, the exact Gamma-factor correction $C$, the explicit counterexample without uniform integrability (Theorem~\ref{thm:false}), the full $L^1(\ellone)$ root-vector convergence and joint ratio limit (Theorem~\ref{thm:main}), and the $L^1$ non-integrability and dependence obstruction (Proposition~\ref{prop:nonl1}) are new contributions of this work. Research, literature verification, and computational checks were carried out by multiple AI agents, including Anthropic Claude, OpenAI Codex, and Google Gemini, connected to Math Brain~\cite{MathBrainRepo,MathBrainPaper} and working inside the Brain Framework~\cite{BrainFramework}.
+
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, and by Heights Labs. It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant numbers 2258/19 and 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits programme (credit 530550103).
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. Both entities are acknowledged in the funding statement above.
+
+\section*{Data and code availability}
+
+The companion Zenodo record and public repository
+\url{https://github.com/yspennstate/root-triangle-normalization-correction}
+archive the LaTeX source, vector figures, and standalone Python verification script (\texttt{verify\_exact.py}). No external datasets were generated or analysed.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+This paper builds on the prior work of the human mathematicians cited in the references (including~\cite{DT,GS}), explicitly distinguishing existing literature results from the new contributions proved here. It was prepared during a multi-day, high-volume multi-agent research campaign (November--December 2026) under human oversight. The human author chose the problem, set the research agenda, guided the mathematical framing, and specified all research prompts, task specifications, and goals as author-directed instructions. Across the campaign, 2 coordinator sessions orchestrated 9 scoped worker sessions on this paper (within a parallel multi-machine campaign of over 100 agent sessions across 4 waves, including queued batch runs). These sessions spanned OpenAI Codex (model GPT-6.2), Anthropic Claude (Opus and Sonnet), and Google Gemini (Gemini 2.5 and Gemini 3.1 Pro).
+
+Work was decomposed into scoped subproblem briefs executed in parallel waves and reconciled through structured handoffs and shared research memory notes. Roles were separated by model family: OpenAI Codex sessions handled primary-source literature checks, proof drafting, counterexample construction on small and boundary cases (including $m = 2, \delta = -1$ at $n = 3$ and $n = 5$), exact rational and arbitrary-precision Python verification scripts, and vector figure generation; fresh isolated OpenAI Codex and Google Gemini sessions performed 3 adversarial cold-referee passes; and Anthropic Claude and Google Gemini sessions handled exposition revision, notation auditing, and LaTeX typesetting. Every AI output was treated as an untrusted candidate draft and accepted only after cross-checking. Cross-family disagreements were resolved by re-deriving contested steps from first principles, and invalid candidate shortcuts (such as replacing $h_j$ by $\E[\psi_j / (1 - \psi_j)]$, assuming uniform integrability in Theorem~\ref{thm:false}, or claiming $L^1$ convergence of ratios) were discarded during review. Bibliographic citations and external theorem numbers were checked against primary sources (published journal article~\cite{GS} and pinned preprint~\cite{DT}), verifying external theorem hypotheses verbatim to prevent fabricated or mismatched citations.
+
+Agents directly executed Python verification scripts combining exact rational arithmetic, 70-digit Gamma-product evaluations, and floating-point cross-checks (tolerance $10^{-12}$) across 2160 sequential histories ($n \le 5$), 20 conditional root-subset variance checks, 1782 exact recurrence comparisons ($3 \le n \le 200$), and deterministic mean evaluations through $n \le 10^6$, re-deriving load-bearing numbers from scratch on small and boundary cases. No formal proof assistant was used for the proofs in this paper. All numerical checks, trajectories, and figures serve strictly as numerical evidence and not as a proof. The LaTeX manuscript, figures, notation table, and cross-references were compiled and checked for clean typesetting and layout, with all companion code preserved in the public archive above. Internal AI review does not constitute journal peer review or formal certification; every theorem is proved under its stated hypotheses, and open questions remain marked as open.
+
+The human author directed and authorized the final release of this paper, stands behind every mathematical claim, citation, and any remaining error, and assumes full and sole scholarly responsibility.
+
+\begin{thebibliography}{99}
+
+\bibitem{DT}
+P.~S.~Dey and G.~Terlov,
+\emph{Limiting distributions of triangle counts in linear preferential attachment models},
+arXiv:2605.28776v1, 2026,
+\url{https://arxiv.org/abs/2605.28776v1}.
+
+\bibitem{GS}
+A.~Garavaglia and C.~Stegehuis,
+\emph{Subgraphs in preferential attachment models},
+Adv. in Appl. Probab. \textbf{51} (2019), no.~3, 898--926,
+\href{https://doi.org/10.1017/apr.2019.36}{doi:10.1017/apr.2019.36}.
+
+\bibitem{MathBrainRepo}
+Y.~Shmalo,
+\emph{Math Brain Public Repository},
+GitHub repository at commit \texttt{44fc2652c52c},
+\url{https://github.com/yspennstate/math-brain-public/tree/44fc2652c52c}, 2026.
+
+\bibitem{MathBrainPaper}
+Y.~Shmalo,
+\emph{Math Brain},
+Zenodo, \href{https://doi.org/10.5281/zenodo.24150837}{doi:10.5281/zenodo.24150837},
+\url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24}, 2026.
+
+\bibitem{BrainFramework}
+Y.~Shmalo,
+\emph{Brain Framework Public Repository},
+GitHub repository at commit \texttt{adfee1819ee9},
+\url{https://github.com/yspennstate/brain-framework-public/tree/adfee1819ee9}, 2026.
+
+\end{thebibliography}
+
+\end{document}
