@@ -12,7 +12,7 @@ This paper establishes a counterexample to the unadjusted normalization at $m = 
 
 ## Contents
 
-- `main.tex` / `main.pdf`: Full paper in `amsart` format.
+- `main.tex` / [`main.pdf`](main.pdf): Full paper in `amsart` format.
 - `figures/`: Vector PDF figures (`fig1_gamma_scale_factor_surface.pdf`, `fig2_finite_n_root_triangle_ratios.pdf`, `fig3_ell1_tail_decay_and_joint_convergence.pdf`).
 - `verify_exact.py`: Standalone exact-rational and arbitrary-precision Python verification suite (2,160 exact sequential histories, 70-digit Gamma-product checks, conditional overlap variance checks, and deterministic mean evaluations through $n = 10^6$).
 
